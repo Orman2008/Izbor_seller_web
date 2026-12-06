@@ -1,4 +1,4 @@
-import {loadYandexMaps,validPoint} from './maps.js';
+import {loadIzborMaps,validPoint} from './maps.js';
 import {esc} from './ui.js';
 import {interfaceText as tr} from './ui-copy.js';
 
@@ -40,9 +40,9 @@ export async function mountRoutePreview(root,{shop,request}){
    if(navigator.onLine===false)throw new Error(tr('Нет интернета. Проверьте соединение и повторите попытку.'));
    if(!validPoint(shop.latitude,shop.longitude))throw new Error(tr('У магазина не указаны координаты'));
    if(!gps||refreshGps){const result=await locate();if(destroyed||version!==requestVersion)return;gps=result;}
-   const y=await loadYandexMaps();if(destroyed||version!==requestVersion)return;
-   if(!map){const el=root.querySelector('[data-route-map]');el.replaceChildren();map=new y.Map(el,{center:[gps.lat,gps.lng],zoom:14,controls:['zoomControl']});map.geoObjects.add(new y.Placemark([Number(shop.latitude),Number(shop.longitude)],{hintContent:esc(shop.name)},{preset:'islands#blueDotIcon'}));el.addEventListener('pointerdown',()=>{following=false;});}
-   if(!userMarker){userMarker=new y.Placemark([gps.lat,gps.lng],{hintContent:tr('Вы здесь')},{preset:'islands#blueCircleDotIcon'});map.geoObjects.add(userMarker);}else userMarker.geometry.setCoordinates([gps.lat,gps.lng]);
+   const y=await loadIzborMaps();if(destroyed||version!==requestVersion)return;
+   if(!map){const el=root.querySelector('[data-route-map]');el.replaceChildren();map=new y.Map(el,{center:[gps.lat,gps.lng],zoom:14,controls:['zoomControl']});map.geoObjects.add(new y.Placemark([Number(shop.latitude),Number(shop.longitude)],{hintContent:esc(shop.name)},{preset:'destination'}));el.addEventListener('pointerdown',()=>{following=false;});}
+   if(!userMarker){userMarker=new y.Placemark([gps.lat,gps.lng],{hintContent:tr('Вы здесь')},{preset:'user'});map.geoObjects.add(userMarker);}else userMarker.geometry.setCoordinates([gps.lat,gps.lng]);
    const params=new URLSearchParams({start_lat:gps.lat,start_lng:gps.lng,end_lat:shop.latitude,end_lng:shop.longitude,mode});
    const data=await request('/route?'+params,{signal:controller.signal}),result=data.routes?.[0];
    if(destroyed||version!==requestVersion)return;

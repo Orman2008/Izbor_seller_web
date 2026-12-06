@@ -1367,9 +1367,9 @@ export const uiCopy = {
     "en": "Self-employed",
     "uz": "O‘zini o‘zi band qilgan"
   },
-  "Для карты сайта требуется настроить Yandex JavaScript API. Координаты можно указать вручную.": {
-    "en": "The website map requires Yandex JavaScript API configuration. Coordinates can be entered manually.",
-    "uz": "Sayt xaritasi uchun Yandex JavaScript API sozlamalari kerak. Koordinatalarni qo‘lda kiritish mumkin."
+  "Не удалось загрузить карту. Координаты можно указать вручную.": {
+    "en": "Could not load the map. Coordinates can be entered manually.",
+    "uz": "Xarita yuklanmadi. Koordinatalarni qo‘lda kiritish mumkin."
   },
   "Яндекс.Карта не загрузилась. Повторите попытку.": {
     "en": "The map could not load. Try again.",
